@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panitia 17 Agustus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --red: #CC1B1B;
+    --red-light: #FDECEA;
+    --red-mid: #E53935;
+    --white: #fff;
+    --bg: #F7F7F7;
+    --card: #fff;
+    --border: #E8E8E8;
+    --text: #1A1A1A;
+    --muted: #888;
+    --green: #1B8C4E;
+    --green-light: #E6F5ED;
+    --yellow: #C07D00;
+    --yellow-light: #FFF8E6;
+    --blue: #1155CC;
+    --blue-light: #E8F0FE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #CC1B1B 0%, #8B0000 100%);
+    color: white;
+    padding: 20px 16px 16px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .header-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .header-flag { font-size: 28px; }
+  .header-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .header-sub { font-size: 12px; opacity: 0.8; margin-left: 38px; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1; min-width: 80px;
+    padding: 13px 6px 11px;
+    font-size: 12px; font-weight: 600;
+    color: var(--muted);
+    border: none; background: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab-icon { display: block; font-size: 18px; margin-bottom: 3px; }
+
+  /* PAGES */
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+
+  /* KOMUNIKASI - SEKSI LIST */
+  .seksi-list { display: flex; flex-direction: column; gap: 8px; }
+  .seksi-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+  }
+  .seksi-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .seksi-info { flex: 1; min-width: 0; }
+  .seksi-name { font-size: 14px; font-weight: 700; }
+  .seksi-person { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .btn-wa { display: flex; align-items: center; gap: 5px; background: #25D366; color: white; border: none; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+
+  /* STATUS SELECTOR */
+  .status-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .status-btn { flex: 1; min-width: 70px; padding: 8px 4px; border: 2px solid var(--border); border-radius: 10px; background: white; cursor: pointer; font-size: 11px; font-weight: 700; }
+  .status-btn.sel-hijau { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .status-btn.sel-kuning { border-color: var(--yellow); background: var(--yellow-light); color: var(--yellow); }
+  .status-btn.sel-merah { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .btn-broadcast { width: 100%; padding: 14px; background: linear-gradient(135deg, #CC1B1B, #8B0000); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+
+  /* SOP */
+  .sop-step { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .sop-step:last-child { border-bottom: none; }
+  .sop-num { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: white; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sop-content { flex: 1; }
+  .sop-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .sop-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* KEUANGAN */
+  .finance-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .finance-card { padding: 14px; border-radius: 12px; text-align: center; }
+  .finance-card.income { background: var(--green-light); }
+  .finance-card.expense { background: var(--red-light); }
+  .finance-card.balance { background: var(--blue-light); grid-column: span 2; }
+  .finance-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .finance-amount { font-size: 20px; font-weight: 800; }
+  .finance-card.income .finance-amount { color: var(--green); }
+  .finance-card.expense .finance-amount { color: var(--red); }
+  .finance-card.balance .finance-amount { color: var(--blue); font-size: 24px; }
+
+  .form-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .form-input, .form-select { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; background: white; }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-add { padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-add.pemasukan { background: var(--green-light); color: var(--green); }
+  .btn-add.pengeluaran { background: var(--red-light); color: var(--red); }
+
+  .trx-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .trx-item:last-child { border-bottom: none; }
+  .trx-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .trx-icon.in { background: var(--green-light); }
+  .trx-icon.out { background: var(--red-light); }
+  .trx-info { flex: 1; min-width: 0; }
+  .trx-desc { font-size: 13px; font-weight: 600; }
+  .trx-meta { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .trx-amount { font-size: 14px; font-weight: 700; }
+  .trx-amount.in { color: var(--green); }
+  .trx-amount.out { color: var(--red); }
+
+  /* RUNDOWN */
+  .rundown-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .rundown-item:last-child { border-bottom: none; }
+  .rundown-time { font-size: 12px; font-weight: 700; color: var(--red); min-width: 52px; padding-top: 2px; }
+  .rundown-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); margin-top: 4px; flex-shrink: 0; }
+  .rundown-dot.done { background: var(--green); }
+  .rundown-dot.active { background: var(--red); box-shadow: 0 0 0 3px var(--red-light); }
+  .rundown-content { flex: 1; }
+  .rundown-title { font-size: 14px; font-weight: 600; }
+  .rundown-pic { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* UTILS */
+  .empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+  .empty-icon { font-size: 40px; margin-bottom: 8px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1A1A1A; color: white; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 999; transition: transform .3s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .btn-del { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px; display: block; }
+  .kode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kode-item { padding: 12px; border-radius: 10px; text-align: center; }
+  .kode-item .kode-emoji { font-size: 24px; margin-bottom: 4px; }
+  .kode-item .kode-label { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+  .kode-item .kode-desc { font-size: 11px; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .progress-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+  
+  /* LOGIN & AREA STYLE */
+  .btn-login { width: 100%; padding: 10px; margin-top: 12px; background: rgba(0,0,0,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .admin-only { display: none; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <span class="header-flag">🇮🇩</span>
+      <span class="header-title">Panitia HUT RI ke-80</span>
+    </div>
+    <div class="header-sub">Sistem Lapangan Publik &amp; Bersama</div>
+    <button class="btn-login" id="btnLogin" onclick="toggleLogin()">🔒 Login Pengurus (Edit/Hapus Data)</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('komunikasi')"><span class="tab-icon">📡</span>Komunikasi</button>
+    <button class="tab" onclick="showTab('sop')"><span class="tab-icon">📋</span>SOP</button>
+    <button class="tab" onclick="showTab('keuangan')"><span class="tab-icon">💰</span>Keuangan</button>
+    <button class="tab" onclick="showTab('rundown')"><span class="tab-icon">🗓️</span>Rundown</button>
+  </div>
+
+  <div id="page-komunikasi" class="page active">
+    <div class="card">
+      <div class="card-title">Kode Situasi Lapangan</div>
+      <div class="kode-grid">
+        <div class="kode-item" style="background:var(--green-light)"><div class="kode-emoji">🟢</div><div class="kode-label" style="color:var(--green)">HIJAU</div><div class="kode-desc" style="color:var(--green)">Aman dan siap</div></div>
+        <div class="kode-item" style="background:var(--yellow-light)"><div class="kode-emoji">🟡</div><div class="kode-label" style="color:var(--yellow)">KUNING</div><div class="kode-desc" style="color:var(--yellow)">Ada kendala</div></div>
+        <div class="kode-item" style="background:var(--red-light)"><div class="kode-emoji">🔴</div><div class="kode-label" style="color:var(--red)">MERAH</div><div class="kode-desc" style="color:var(--red)">Darurat</div></div>
+        <div class="kode-item" style="background:#F0F0F0"><div class="kode-emoji">✅</div><div class="kode-label" style="color:#444">SELESAI</div><div class="kode-desc" style="color:#666">Beres</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Update Status Seksimu</div>
+      <div class="status-row">
+        <button class="status-btn" id="sb-hijau" onclick="selectStatus('hijau')">🟢 HIJAU</button>
+        <button class="status-btn" id="sb-kuning" onclick="selectStatus('kuning')">🟡 KUNING</button>
+        <button class="status-btn" id="sb-merah" onclick="selectStatus('merah')">🔴 MERAH</button>
+      </div>
+      <input class="form-input" id="statusMsg" placeholder="Keterangan singkat..." style="margin-bottom:10px; width:100%">
+      <select class="form-select" id="seksiSelf" style="margin-bottom:10px;width:100%">
+        <option value="">-- Pilih Seksimu --</option>
+        <option>Ketua Panitia</option>
+        <option>Korlap</option>
+        <option>Perlengkapan</option>
+        <option>Acara dan MC</option>
+        <option>Konsumsi</option>
+      </select>
+      <button class="btn-broadcast" onclick="kirimStatus()">📤 Kirim via WhatsApp ke Korlap</button>
+    </div>
+    <div class="card"><div class="card-title">Hubungi Penanggung Jawab</div><div class="seksi-list" id="seksiList"></div></div>
+  </div>
+
+  <div id="page-sop" class="page">
+    <div class="card">
+      <div class="card-title">SOP Komunikasi Lapangan</div>
+      <div class="sop-step"><div class="sop-num">1</div><div class="sop-content"><div class="sop-title">Laporan Kesiapan</div><div class="sop-desc">Setiap seksi wajib lapor berkala via sistem atau grup WA Korlap.</div></div></div>
+    </div>
+  </div>
+
+  <div id="page-keuangan" class="page">
+    <div class="finance-summary">
+      <div class="finance-card income"><div class="finance-label">💚 Total Pemasukan</div><div class="finance-amount" id="totalIn">Rp 0</div></div>
+      <div class="finance-card expense"><div class="finance-label">❤️ Total Pengeluaran</div><div class="finance-amount" id="totalOut">Rp 0</div></div>
+      <div class="finance-card balance">
+        <div class="finance-label">💙 Saldo Saat Ini</div><div class="finance-amount" id="saldo">Rp 0</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px" id="progressLabel">0% anggaran terpakai</div>
+      </div>
+    </div>
+    <div class="card admin-only" id="formKeuanganBox">
+      <div class="card-title">Tambah Transaksi (Bendahara)</div>
+      <div class="form-row">
+        <input class="form-input" id="trxDesc" placeholder="Keterangan...">
+        <div class="form-row-2">
+          <input class="form-input" id="trxAmount" type="number" placeholder="Jumlah (Rp)">
+          <select class="form-select" id="trxCat"><option value="Hadiah">Hadiah</option><option value="Konsumsi">Konsumsi</option><option value="Perlengkapan">Perlengkapan</option></select>
+        </div>
+        <div class="form-row-2">
+          <button class="btn-add pemasukan" onclick="addTrx('in')">➕ Pemasukan</button>
+          <button class="btn-add pengeluaran" onclick="addTrx('out')">➖ Pengeluaran</button>
+        </div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Riwayat Transaksi</div><div id="trxList"></div></div>
+  </div>
+
+  <div id="page-rundown" class="page">
+    <div class="card admin-only" id="formRundownBox">
+      <div class="card-title">Tambah Kegiatan (Seksi Acara)</div>
+      <div class="form-row">
+        <div class="form-row-2">
+          <input class="form-input" id="rdTime" placeholder="Waktu (07.00)">
+          <input class="form-input" id="rdPIC" placeholder="PJ Kegiatan">
+        </div>
+        <input class="form-input" id="rdTitle" placeholder="Nama Kegiatan">
+        <button class="btn-broadcast" onclick="addRundown()">➕ Tambah ke Rundown</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Susunan Acara Hari H</div><div id="rundownList"></div></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  // ================= GANTI DATA DI BAWAH INI =================
+  const BIN_ID = '6a2f08bdf5f4af5e29f187d4'; 
+  const API_KEY = '$2a$10$3EqbPks3r0/A45XUI1R4cemR2xSoZkRQxSdLg3ADW0.aJakwuTWBi'; 
+  const PIN_SISTEM = '1717'; 
+
+  const contacts = [
+    { name: "Ketua Panitia", icon: "👑", bg: "#FFF3E0", person: "Nama Ketua", phone: "628xxxxxxxxxx" },
+    { name: "Korlap", icon: "📣", bg: "#E8F5E9", person: "Nama Korlap", phone: "628xxxxxxxxxx" },
+    { name: "Bendahara", icon: "💵", bg: "#E8F5E9", person: "Nama Bendahara", phone: "628xxxxxxxxxx" }
+  ];
+
+  let dbOnline = { keuangan: [], rundown: [] };
+  let isLogin = false;
+  let selectedStatusLocal = '';
+
+  async function muatData() {
+      if(BIN_ID.includes('MASUKKAN')) return;
+      try {
+          const r = await fetch('https://api.jsonbin.io/v3/b/' + BIN_ID + '/latest', {
+              headers: { 'X-Master-Key': API_KEY }
+          });
+          const d = await r.json();
+          dbOnline = d.record || { keuangan: [], rundown: [] };
+          renderTrx();
+          renderRundown();
+          updateFinance();
+      } catch(e) { showToast("Gagal mengambil data internet."); }
+  }
+
+  async function simpanData() {
+      try {
+          await fetch('https://api.jsonbin.io/v3/b/' + BIN_ID, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+              body: JSON.stringify(dbOnline)
+          });
+          showToast("Data Sinkron Selesai!");
+          muatData();
+      } catch(e) { alert("Gagal menyimpan ke server."); }
+  }
+
+  function toggleLogin() {
+      if(!isLogin) {
+          let pin = prompt("Masukkan PIN Pengurus:");
+          if(pin === PIN_SISTEM) {
+              isLogin = true;
+              document.getElementById('btnLogin').innerText = "🔓 Keluar Mode Edit";
+              document.getElementById('formKeuanganBox').style.display = "block";
+              document.getElementById('formRundownBox').style.display = "block";
+              showToast("Login Berhasil!");
+          } else { alert("PIN Salah!"); }
+      } else {
+          isLogin = false;
+          document.getElementById('btnLogin').innerText = "🔒 Login Pengurus (Edit/Hapus Data)";
+          document.getElementById('formKeuanganBox').style.display = "none";
+          document.getElementById('formRundownBox').style.display = "none";
+      }
+      renderTrx();
+      renderRundown();
+  }
+
+  function showTab(t) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tb => tb.classList.remove('active'));
+    document.getElementById('page-' + t).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  function renderContacts() {
+    document.getElementById('seksiList').innerHTML = contacts.map(c => `
+      <div class="seksi-item">
+        <div class="seksi-icon" style="background:${c.bg}">${c.icon}</div>
+        <div class="seksi-info"><div class="seksi-name">${c.name}</div><div class="seksi-person">${c.person}</div></div>
+        <a class="btn-wa" href="https://wa.me/${c.phone}" target="_blank">💬 WA</a>
+      </div>`).join('');
+  }
+
+  function selectStatus(s) {
+    selectedStatusLocal = s;
+    ['hijau','kuning','merah'].forEach(x => {
+      document.getElementById('sb-'+x).className = 'status-btn' + (x===s ? ' sel-'+x : '');
+    });
+  }
+
+  function kirimStatus() {
+    let seksi = document.getElementById('seksiSelf').value;
+    let msg = document.getElementById('statusMsg').value;
+    if(!seksi || !selectedStatusLocal) return alert("Pilih seksi dan status!");
+    let emoji = selectedStatusLocal === 'hijau' ? '🟢 HIJAU' : selectedStatusLocal === 'kuning' ? '🟡 KUNING' : '🔴 MERAH';
+    window.open('https://wa.me/' + contacts[1].phone + '?text=' + encodeURIComponent('['+seksi+'] ' + emoji + '\n' + msg), '_blank');
+  }
+
+  function addTrx(type) {
+    let desc = document.getElementById('trxDesc').value;
+    let amount = parseInt(document.getElementById('trxAmount').value);
+    let cat = document.getElementById('trxCat').value;
+    if(!desc || !amount) return alert("Isi keterangan dan jumlah!");
+
+    const now = new Date();
+    const time = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+    const date = now.toLocaleDateString('id-ID', { day:'numeric', month:'short' });
+
+    dbOnline.keuangan.unshift({ id: Date.now(), type, desc, amount, cat, time, date });
+    document.getElementById('trxDesc').value = '';
+    document.getElementById('trxAmount').value = '';
+    simpanData();
+  }
+
+  function deleteTrx(id) {
+    if(!isLogin) return alert("Anda harus login pengurus dulu!");
+    if(confirm("Hapus transaksi ini?")) {
+        dbOnline.keuangan = dbOnline.keuangan.filter(t => t.id !== id);
+        simpanData();
+    }
+  }
+
+  function renderTrx() {
+    let box = document.getElementById('trxList');
+    if(!dbOnline.keuangan || !dbOnline.keuangan.length) { box.innerHTML = '<div class="empty">Belum ada transaksi</div>'; return; }
+    box.innerHTML = dbOnline.keuangan.map(t => `
+      <div class="trx-item">
+        <div class="trx-icon ${t.type}">${t.type === 'in' ? '➕' : '➖'}</div>
+        <div class="trx-info">
+           <div class="trx-desc">${t.desc}</div>
+           <div class="trx-meta">${t.cat || 'Lainnya'} · ${t.date || ''} ${t.time || ''}</div>
+        </div>
+        <div class="trx-amount ${t.type}">Rp ${t.amount.toLocaleString('id-ID')}</div>
+        <button class="btn-del" style="display:${isLogin?'block':'none'}" onclick="deleteTrx(${t.id})">🗑️</button>
+      </div>`).join('');
+  }
+
+  function updateFinance() {
+    if(!dbOnline.keuangan) return;
+    let tin = dbOnline.keuangan.filter(t => t.type==='in').reduce((s,t)=>s+t.amount,0);
+    let tout = dbOnline.keuangan.filter(t => t.type==='out').reduce((s,t)=>s+t.amount,0);
+    let sal = tin - tout;
+    let pct = tin > 0 ? Math.min(100, Math.round((tout / tin) * 100)) : 0;
+
+    document.getElementById('totalIn').innerText = 'Rp ' + tin.toLocaleString('id-ID');
+    document.getElementById('totalOut').innerText = 'Rp ' + tout.toLocaleString('id-ID');
+    document.getElementById('saldo').innerText = 'Rp ' + sal.toLocaleString('id-ID');
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressFill').style.background = pct > 90 ? '#CC1B1B' : pct > 70 ? '#C07D00' : '#1B8C4E';
+    document.getElementById('progressLabel').innerText = pct + '% anggaran terpakai';
+  }
+
+  function addRundown() {
+    let time = document.getElementById('rdTime').value;
+    let title = document.getElementById('rdTitle').value;
+    let pic = document.getElementById('rdPIC').value;
+    if(!time || !title) return alert("Isi waktu dan kegiatan!");
+
+    dbOnline.rundown.push({ id: Date.now(), time, title, pic, status: 'pending' });
+    dbOnline.rundown.sort((a, b) => a.time.localeCompare(b.time));
+    document.getElementById('rdTime').value = '';
+    document.getElementById('rdTitle').value = '';
+    document.getElementById('rdPIC').value = '';
+    simpanData();
+  }
+
+  function toggleRundown(id) {
+    if(!isLogin) return;
+    const rd = dbOnline.rundown.find(r => r.id === id);
+    if (!rd) return;
+    const states = ['pending', 'active', 'done'];
+    rd.status = states[(states.indexOf(rd.status) + 1) % states.length];
+    simpanData();
+  }
+
+  function deleteRundown(id) {
+    if(!isLogin) return alert("Anda harus login pengurus dulu!");
+    if(confirm("Hapus jadwal kegiatan ini?")) {
+        dbOnline.rundown = dbOnline.rundown.filter(r => r.id !== id);
+        simpanData();
+    }
+  }
+
+  function renderRundown() {
+    let box = document.getElementById('rundownList');
+    if(!dbOnline.rundown || !dbOnline.rundown.length) { box.innerHTML = '<div class="empty">Belum ada rundown</div>'; return; }
+    const statusLabel = { pending: '', active: '<span class="badge badge-red">SEDANG BERLANGSUNG</span>', done: '<span class="badge badge-green">Selesai</span>' };
+    
+    box.innerHTML = dbOnline.rundown.map(r => `
+      <div class="rundown-item">
+        <div class="rundown-time">${r.time}</div>
+        <div class="rundown-dot ${r.status || 'pending'}" onclick="toggleRundown(${r.id})" style="cursor:${isLogin?'pointer':'default'}"></div>
+        <div class="rundown-content">
+          <div class="rundown-title" style="${r.status==='done'?'text-decoration:line-through;color:var(--muted)':''}">${r.title}</div>
+          <div class="rundown-pic">${r.pic ? 'PJ: '+r.pic+'  ·  ' : ''}${statusLabel[r.status || 'pending']}</div>
+        </div>
+        <button class="btn-del" style="display:${isLogin?'block':'none'}" onclick="deleteRundown(${r.id})">🗑️</button>
+      </div>`).join('');
+  }
+
+  function showToast(m) {
+    let t = document.getElementById('toast'); t.innerText = m; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  window.onload = function() { renderContacts(); muatData(); };
+  </script>
+</body>
+</html>
